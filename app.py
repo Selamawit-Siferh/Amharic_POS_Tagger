@@ -531,7 +531,7 @@ st.markdown(
     """
     <div class="footer">
         Amharic POS Tagger | First-Order Hidden Markov Model<br>
-        Developed by Selamawit Siferh | GSR/6879/18
+       
     </div>
     """,
     unsafe_allow_html=True
