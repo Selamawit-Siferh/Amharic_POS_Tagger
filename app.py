@@ -226,7 +226,8 @@ input_text = st.text_area(
     "Amharic text",
     height=170,
     placeholder="Type or paste your Amharic text here...",
-    label_visibility="collapsed"
+    label_visibility="collapsed",
+    key="amharic_input",
 )
 
 col1, col2 = st.columns([1, 5])
@@ -234,13 +235,15 @@ col1, col2 = st.columns([1, 5])
 with col1:
     analyze_button = st.button(
         "Analyze Text",
-        use_container_width=True
+        width="stretch",
+        key="analyze_button",
     )
 
 with col2:
     clear_button = st.button(
         "Clear Results",
-        use_container_width=False
+        width="content",
+        key="clear_button",
     )
 
 
@@ -403,8 +406,9 @@ if "prediction_results" in st.session_state:
         display_results[
             ["Word", "Predicted tag", "Word Status"]
         ],
-        use_container_width=True,
-        hide_index=True
+        width="stretch",
+        hide_index=True,
+        alt="Word-level predicted Amharic POS tags and vocabulary status",
     )
 
 
@@ -430,15 +434,17 @@ if "prediction_results" in st.session_state:
 
         st.bar_chart(
             tag_counts.set_index("POS Tag")["Frequency"],
-            use_container_width=True
+            width="stretch",
+            alt="Frequency distribution of predicted Amharic POS tags",
         )
 
     with table_col:
 
         st.dataframe(
             tag_counts,
-            use_container_width=True,
-            hide_index=True
+            width="stretch",
+            hide_index=True,
+            alt="Frequency count of each predicted POS tag",
         )
 
 
@@ -466,8 +472,9 @@ if "prediction_results" in st.session_state:
 
         st.dataframe(
             unknown_df[["Word", "Predicted tag"]],
-            use_container_width=True,
-            hide_index=True
+            width="stretch",
+            hide_index=True,
+            alt="Unknown words not in the trained vocabulary and their predicted POS tags",
         )
 
 
@@ -490,7 +497,7 @@ if "prediction_results" in st.session_state:
         data=csv_data,
         file_name="Amharic_POS_Predictions.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch",
     )
 
 
