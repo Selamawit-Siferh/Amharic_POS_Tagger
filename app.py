@@ -204,8 +204,7 @@ with st.sidebar:
 
     st.markdown("---")
 
-    st.caption("Developed by Selamawit Siferh")
-    st.caption("Student ID: GSR/6879/18")
+    
 
 
 # --------------------------------------------------
