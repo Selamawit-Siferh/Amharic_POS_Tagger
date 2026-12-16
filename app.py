@@ -208,6 +208,27 @@ with st.sidebar:
 
 
 # --------------------------------------------------
+# EXAMPLE TEXTS & SESSION STATE
+# --------------------------------------------------
+
+EXAMPLE_TEXTS = [
+    "አዲስ አበባ የኢትዮጵያ ዋና ከተማ ነው።",
+    "ፕሬዚዳንቱ በአዲስ አበባ ንግግር አደረጉ።",
+    "መንግስት አዲስ የልማት ፕሮጀክት ጀመረ።",
+    "ተማሪዎች ወደ ትምህርት ቤት ሄዱ።",
+]
+
+st.session_state.setdefault("amharic_input", "")
+st.session_state.setdefault("run_example_prediction", False)
+
+
+def select_example(example_text: str) -> None:
+    """Populate the input text area with an example and trigger prediction."""
+    st.session_state["amharic_input"] = example_text
+    st.session_state["run_example_prediction"] = True
+
+
+# --------------------------------------------------
 # INPUT SECTION
 # --------------------------------------------------
 
@@ -217,9 +238,20 @@ st.markdown(
 )
 
 st.write(
-    "Enter an Amharic sentence or paragraph below "
-    "to analyze its grammatical structure."
+    "Enter an Amharic sentence or paragraph below, "
+    "or click an example to analyze it automatically."
 )
+
+st.caption("Example Amharic texts (click to analyze):")
+with st.container(horizontal=True):
+    for idx, example_text in enumerate(EXAMPLE_TEXTS):
+        st.button(
+            example_text,
+            key=f"example_button_{idx}",
+            width="content",
+            on_click=select_example,
+            args=(example_text,),
+        )
 
 input_text = st.text_area(
     "Amharic text",
@@ -259,7 +291,11 @@ if clear_button:
 # PREDICTION
 # --------------------------------------------------
 
-if analyze_button:
+should_analyze = analyze_button or st.session_state.pop(
+    "run_example_prediction", False
+)
+
+if should_analyze:
 
     if not input_text.strip():
 
